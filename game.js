@@ -84,8 +84,10 @@ class GameOfLife {
     const rect = this.canvas.getBoundingClientRect();
     const scaleX = this.canvas.width / rect.width;
     const scaleY = this.canvas.height / rect.height;
-    const mx = (e.clientX - rect.left) * scaleX;
-    const my = (e.clientY - rect.top) * scaleY;
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    const mx = (clientX - rect.left) * scaleX;
+    const my = (clientY - rect.top) * scaleY;
     const x = Math.floor(mx / this.cellSize);
     const y = Math.floor(my / this.cellSize);
     if (x >= 0 && x < this.gridSize && y >= 0 && y < this.gridSize) {
@@ -210,6 +212,34 @@ class GameOfLife {
     });
 
     document.addEventListener('mouseup', () => {
+      this.mouseDown = false;
+    });
+
+    // Touch events for mobile
+    this.canvas.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      const cell = this.getCellFromEvent(e);
+      if (!cell) return;
+      this.mouseDown = true;
+      this.paintMode = this.grid[cell.y][cell.x] === 0;
+      this.toggleCell(cell.x, cell.y);
+    }, { passive: false });
+
+    this.canvas.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      if (!this.mouseDown) return;
+      const cell = this.getCellFromEvent(e);
+      if (!cell) return;
+      if (this.paintMode && this.grid[cell.y][cell.x] === 0) {
+        this.setCell(cell.x, cell.y, 1);
+        this.render();
+      } else if (!this.paintMode && this.grid[cell.y][cell.x] === 1) {
+        this.setCell(cell.x, cell.y, 0);
+        this.render();
+      }
+    }, { passive: false });
+
+    this.canvas.addEventListener('touchend', () => {
       this.mouseDown = false;
     });
 
