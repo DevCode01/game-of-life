@@ -14,6 +14,7 @@ Conway's Game of Life — an interactive cellular automaton simulation built wit
 - **Generation & population counters** — track your simulation's state
 - **Keyboard shortcut** — press `Space` to play/pause
 - **Torus topology** — cells wrap around edges for continuous patterns
+- **Touch support** — works on mobile devices and tablets
 - **Dark theme** — easy on the eyes
 
 ## How It Works
@@ -45,9 +46,9 @@ xdg-open index.html
 ### Usage
 
 | Action | How |
-|--------|-----|
-| Toggle cell | Click on a cell |
-| Draw cells | Click and drag across the grid |
+|--------|------|
+| Toggle cell | Click or tap on a cell |
+| Draw cells | Click and drag (or touch and drag) across the grid |
 | Start/Stop | Click **Play** / **Pause** or press `Space` |
 | Step one gen | Click **Step** |
 | Clear board | Click **Clear** |
