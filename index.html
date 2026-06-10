@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game of Life</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Game of Life</h1>
+      <p class="subtitle">Conway's cellular automaton</p>
+    </header>
+
+    <div class="main">
+      <div class="controls">
+        <div class="control-group">
+          <button id="playBtn" title="Start/Stop simulation">▶ Play</button>
+          <button id="stepBtn" title="Advance one generation">⏭ Step</button>
+          <button id="clearBtn" title="Clear the grid">✕ Clear</button>
+          <button id="randomBtn" title="Fill with random cells">🎲 Random</button>
+        </div>
+        <div class="control-group">
+          <label>
+            Speed:
+            <input type="range" id="speedSlider" min="1" max="10" value="5">
+            <span id="speedLabel">500ms</span>
+          </label>
+        </div>
+        <div class="control-group">
+          <label>
+            Grid:
+            <select id="gridSize">
+              <option value="20">20×20</option>
+              <option value="30">30×30</option>
+              <option value="40" selected>40×40</option>
+              <option value="50">50×50</option>
+              <option value="60">60×60</option>
+            </select>
+          </label>
+        </div>
+        <div class="control-group info">
+          <span>Generation: <strong id="genCounter">0</strong></span>
+          <span>Population: <strong id="popCounter">0</strong></span>
+        </div>
+      </div>
+
+      <div class="canvas-wrapper">
+        <canvas id="gridCanvas"></canvas>
+      </div>
+    </div>
+
+    <footer>
+      <p>Click cells to toggle — drag to draw — press <kbd>Space</kbd> to play/pause</p>
+    </footer>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
